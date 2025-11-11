@@ -45,30 +45,39 @@ ReviewSense-AI/
 
 # Installation
 1. Clone the repository
+
 git clone https://github.com/dhruv-joshi15/ReviewSense-AI.git
+
 cd ReviewSense-AI
 
 2. Create and activate a virtual environment
+
 python3 -m venv venv
+
 source venv/bin/activate
 
 3. Install dependencies
+
 pip install -r requirements.txt
 
 # Running Experiments
 
 1. Prompting (Zero-Shot, Few-Shot, CoT)
+
 python -m src.run_prompting --provider hf --model Qwen/Qwen2.5-0.5B-Instruct --subset 200
 
 Optional CoT comparison:
+
 python -m src.run_prompting --provider hf --model Qwen/Qwen2.5-0.5B-Instruct --subset 200 --compare_cot
 
 Outputs are stored in:
+
 outputs/prompt_runs.csv
 outputs/prompt_metrics.json
 
 
 2. Assistant Feedback Evaluation
+
 python -m src.run_assistant --provider hf --model Qwen/Qwen2.5-0.5B-Instruct --subset 200
 
 This generates scores for:
@@ -77,12 +86,14 @@ Faithfulness
 Actionability
 
 Saved in:
+
 outputs/assistant_metrics.json
 
 
 3. Fine-Tuning
 
 This uses DistilBERT on a supervised sentiment dataset.
+
 python -m src.finetune --epochs 1 --subset 3000
 
 Model checkpoint and logs are saved inside:
@@ -98,6 +109,7 @@ Amazon Polarity
 IMDB (mapped to 5-class format)
 
 Run:
+
 python -m src.evaluate --subset 3000
 
 Outputs saved in:
@@ -105,6 +117,7 @@ outputs/domain_shift.json
 
 
 5. Robustness Testing
+
 python -m src.robustness --subset 200
 
 Results saved in:
