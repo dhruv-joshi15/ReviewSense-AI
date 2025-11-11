@@ -1,0 +1,3 @@
+gold,zs_valid,fs_valid,zs_pred,fs_pred,direct_pred,cot_valid,cot_pred
+1,True,False,4,,4,False,
+2,True,True,4,2.0,4,False,

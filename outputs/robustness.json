@@ -1,0 +1,6 @@
+{
+  "base_acc": 0.555,
+  "typos_acc": 0.535,
+  "emoji_acc": 0.59,
+  "negation_acc": 0.445
+}
